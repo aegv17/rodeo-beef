@@ -676,9 +676,21 @@ h4 {
 .hero-visual-frame {
   position: relative;
   width: 100%;
-  max-width: 460px;
-  aspect-ratio: 1 / 1;
+  max-width: 520px;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-lg);
   animation: float-frame 9s ease-in-out infinite;
+}
+
+.hero-visual-frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(11, 11, 12, 0) 55%, rgba(11, 11, 12, 0.55) 100%);
+  pointer-events: none;
 }
 
 @keyframes float-frame {
@@ -689,6 +701,7 @@ h4 {
 .hero-visual-frame img {
   width: 100%;
   height: 100%;
+  object-fit: cover;
 }
 
 .scroll-cue {

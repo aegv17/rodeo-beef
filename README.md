@@ -17,12 +17,14 @@ rodeo-beef/
 ├── js/
 │   └── script.js             # Interactividad (menú, FAQ, contadores, reveals, scroll)
 └── assets/
-    ├── favicon.svg            # Ícono de marca (monograma "R" tipo hierro de marca)
-    └── illustrations/
-        ├── hero-cut.svg        # Ilustración del hero
-        ├── product-arrachera.svg
-        ├── product-filete.svg
-        └── texture-grain.svg   # Textura de grano usada como overlay sutil
+    ├── favicon.svg              # Ícono SVG alternativo (vectorial)
+    ├── illustrations/
+    │   └── texture-grain.svg     # Textura de grano usada como overlay sutil
+    └── photos/
+        ├── logo-rodeo-beef.png    # Logo / isotipo de marca (favicon, nav, footer)
+        ├── hero-banner.jpg         # Foto principal del hero
+        ├── producto-arrachera.jpg  # Foto del producto Arrachera
+        └── producto-filete.jpg     # Foto del producto Filete
 ```
 
 ## Cómo desplegar en GitHub Pages
@@ -52,15 +54,16 @@ URL real de tu sitio en los siguientes archivos:
 - **Paleta**: tema oscuro premium (`color-scheme: dark`) con acentos en rojo
   ladrillo (`--color-primary`) y dorado (`--color-accent`), inspirados en la
   identidad "hierro de marca / rodeo" de la marca.
-- **Ilustraciones**: todas las imágenes son SVG generados a medida (sin fotos
-  de stock). Si cuentas con fotografías reales de los productos, puedes
-  reemplazar las imágenes dentro de `.product-media` en `index.html` por
-  `<img>` con tus propias fotos — el layout y los efectos hover ya están
-  preparados para fotografías (`object-fit: cover`).
-- **Imagen para redes sociales (Open Graph)**: actualmente `og:image` y
-  `twitter:image` apuntan a `hero-cut.svg`. Para máxima compatibilidad con
-  redes sociales, se recomienda generar una versión en `.png` o `.jpg`
-  (1200×630px) y actualizar esas etiquetas.
+- **Ilustraciones y fotos**: el logo (`logo-rodeo-beef.png`) y las fotos del hero,
+  Arrachera y Filete son las imágenes reales de la marca, ubicadas en
+  `assets/photos/`. El layout y los efectos hover (`object-fit: cover`, zoom al
+  pasar el cursor, marco con sombra en el hero) ya están preparados para
+  fotografías. Si en el futuro quieres cambiar alguna foto, solo sustituye el
+  archivo correspondiente en `assets/photos/` manteniendo el mismo nombre, o
+  actualiza la ruta `src` en `index.html`.
+- **Imagen para redes sociales (Open Graph)**: `og:image` y `twitter:image`
+  apuntan a `assets/photos/hero-banner.jpg` (1344×768px), que ya funciona bien
+  para vistas previas en redes sociales.
 
 ## Accesibilidad y rendimiento
 
